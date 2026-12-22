@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sq}{s_q}
+\newcommand{\gain}{\mathcal G}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\large\bfseries Investment-Induced Asymmetry in Dynamic Information Acquisition}\\[5pt]
+{\LARGE\bfseries A shorter route to the stopping results}\\[4pt]
+{\small Supplementary proof note for Proposition 4, Corollary 5 and Theorem 5(ii)}
+\medskip
+
+The posterior mean is a continuous Gaussian martingale with deterministic variance clock. This permits an elementary proof of the stopping geometry using Gaussian transitions and bounded sampling. The same comparison of expected quantities follows from a single terminal probability. The note isolates the continuous-time results used in these arguments. It concerns the baseline model, with the fixed fee sunk after entry.
+
+\section{Gaussian transitions and the finite horizon}
+Work with the usual augmentation of the observation filtration. Write
+\[
+ a=\gamma Rc>0,\quad s_u=(s_0^{-1}+u)^{-1},\quad
+ A(u)=\exp[-\gamma R(\kappa-F-cu)],\quad
+ Q=\max\{(2a)^{-1}-s_0^{-1},0\}.
+\]
+Let $X_u=\hat\theta_u$. Given $X_q=x$, write $Y_t=X_{q+t}-x$ and
+$V_t=s_q-s_{q+t}$. The posterior formula and the independent increments of the observation noise give
+\[
+ Y_t=s_{q+t}\big[t(\theta-x)+B_{q+t}-B_q\big],
+ \qquad Y_t\mid\F_q\sim N(0,V_t).
+\]
+In fact the conditional law does not depend on the past. Applying the identity at each deterministic starting time gives independent Gaussian increments. Thus $Y$ and $Y^2-V$ are martingales. The clock satisfies
+$V_t=\int_0^t s_{q+r}^2\,dr$. These claims follow from the posterior law, without differentiating a nonsmooth reward.
+
+Write $\ell_s(m)=\exp[-(m_+)^2/(2s)]$ and $g(x,q)=-A(q)\ell_{s_q}(x-R)$. Put $s=s_q$, $s'=s_{q+t}$, $m=x-R$. Completing the Gaussian square gives
+\[
+ \E e^{-(m+Y_t)^2/(2s')}=\sqrt{s'/s}\,e^{-m^2/(2s)}.
+\]
+Since $\ell_{s'}(m+Y_t)\ge e^{-(m_++Y_t)^2/(2s')}$, the expected ratio of later to current loss is at least
+\[
+ e^{at}\sqrt{s'/s}=\exp\{at-\tfrac12\log(1+st)\}.
+\]
+For $q\ge Q$ the exponent is nonnegative by $\log(1+st)\le st\le 2at$. Consequently the reward is a supermartingale from $Q$ onward. Bounded sampling applied after $Q$ implies that truncating any bounded rule at $Q$ cannot reduce expected utility when $q<Q$. For the admissible unbounded rules of the manuscript, take the bounded truncations and use their stipulated uniform integrability. When $q\ge Q$, stopping now is optimal.
+
+For $q<Q$ and $m>0$, replacing the uncensored Gaussian loss by $\ell_{s'}$ increases its expectation by at most
+$\PP(Y_t<-m)\le 3V_t^2/m^4=O(t^2)$, by the Gaussian fourth moment. The expected loss ratio is then at most
+$1+(a-s/2)t+O(t^2)$ for fixed $m>0$. Its linear term is negative, proving strict continuation. The constant in the remainder need not be uniform as $m$ decreases to zero.
+
+\newpage
+\section{A finite estimate at the investment threshold}
+Fix $q<Q$, $x=R$ and $s=s_q$. Pick $k>2a/(s-2a)$ and set $\alpha=k/(1+k)$. Thus $\alpha s/2>a$. Choose $0<\eta<Q-q$. For $e>0$ use the bounded rule
+\[
+ \delta=\inf\{t\ge0:Y_t\notin(-e,ke)\}\wedge\eta,\qquad
+ y=Y_\delta,\qquad C=\{\delta=\eta\}.
+\]
+Continuity gives $\delta>0$ almost surely, $-e\le y\le ke$ and $y\in\{-e,ke\}$ off $C$. By bounded optional sampling,
+\[
+ \E y=0,\qquad \E y^2=\E V_\delta\ge s_{q+\eta}^2\E\delta,
+ \qquad \PP(C)\le \E\delta/\eta.
+\]
+An elementary pathwise inequality is
+\[
+ y_+^2\ge\alpha(y^2+ey)-k^2e^2\ind_C.
+\]
+Indeed, off $C$ equality holds at either exit. On $C$ the quadratic on the right before subtraction is nonpositive for $-e\le y\le0$, and at most $\alpha(k^2+k)e^2=k^2e^2$ for $0\le y\le ke$. It follows that
+\begin{equation}
+ \E y_+^2\ge\big(\alpha s_{q+\eta}^2-k^2e^2/\eta\big)\E\delta.
+ \label{eq:moment}
+\end{equation}
+To translate this into utility, put $z=y_+^2/(2s_{q+\delta})$. The inequality $e^z\ge1+z$ implies
+\[
+ 1-e^{-z}\ge \frac{z}{1+z}
+ =\frac{y_+^2}{2s_{q+\delta}+y_+^2}
+ \ge\frac{y_+^2}{2s+k^2e^2}.
+\]
+Also $e^{a\delta}-1\le a e^{a\eta}\delta$. Since $e^{a\delta}\ge1$, the gain relative to stopping, in units of $A(q)$, satisfies
+\begin{align*}
+ 1-\E e^{a\delta-z}
+ &\ge \frac{\E y_+^2}{2s+k^2e^2}-a e^{a\eta}\E\delta\\
+ &\ge\left[
+ \frac{\alpha s_{q+\eta}^2-k^2e^2/\eta}{2s+k^2e^2}
+       -a e^{a\eta}\right]\E\delta .
+\end{align*}
+Choose $\eta$ small enough that $\alpha s_{q+\eta}^2/(2s)>a e^{a\eta}$. This is possible by the strict inequality defining $k$ and continuity at zero. With that $\eta$ fixed, choose $e$ small enough to keep the bracket positive. The resulting gain is strictly positive, including when $s/2-a$ is arbitrarily small.
+
+This argument controls the capped paths directly through \eqref{eq:moment}. It needs neither an asymptotic exit-time distribution nor a separate estimate on a Taylor remainder. In particular, the sign of a one-sided generator at $R$ does not decide whether this strategy is profitable.
+
+\newpage
+\section{A lower stopping ray from two sampled moments}
+Fix $x=R-d$, $d>0$, and $T=Q-q>0$. For an arbitrary elapsed stopping time $\tau\le T$, let $\sigma$ be the first hit of $d$ by $Y$, truncated at $\tau$. Write $H$ for the event of a hit by $\tau$. Path continuity gives $Y_\sigma=d$ on $H$ and $\sigma=\tau$ on its complement. The two sampled martingales of Section 1 give
+\[
+ d^2\PP(H)\le\E Y_\sigma^2=\E V_\sigma\le s^2\E\tau,\qquad
+ \E(Y_\tau-Y_\sigma)^2=\E(V_\tau-V_\sigma).
+\]
+For the second identity use $\E[Y_\tau\mid\F_{q+\sigma}]=Y_\sigma$ to cancel the cross term. Square integrability on the bounded horizon justifies this step. On $H^c$ the positive part of $Y_\tau-d$ vanishes. On $H$ its square is at most $(Y_\tau-Y_\sigma)^2$. Therefore
+\[
+ \E[(Y_\tau-d)_+^2]\le s^2 T\PP(H)\le s^4 T\E\tau/d^2.
+\]
+Using $e^z\ge1+z$ and $s_{q+\tau}\ge s_Q$ yields
+\[
+ \E\exp\left(a\tau-\frac{(Y_\tau-d)_+^2}{2s_{q+\tau}}\right)
+ \ge1+\left(a-\frac{s^4 T}{2s_Qd^2}\right)\E\tau .
+\]
+For $d\ge D(q)=s^2\sqrt{T/(2as_Q)}$ the right side is at least one. This holds for every bounded candidate, so the supremum of expected utilities equals the immediate reward. The estimate avoids applying a change-of-variable formula at the kink of a squared positive part.
+
+\paragraph{Boundary and optimality.}
+The reward is nondecreasing in the belief and uniformly Lipschitz in that variable on $[q,Q]$, since $A(u)\le A(Q)$ and $s_u\ge s_Q>0$. Coupling by common innovations gives the same properties for $h$. On $x\le R$ the immediate reward is constant. Its contact set is closed, downward closed and contains $(-\infty,R-D(q)]$. Section 2 excludes $R$ and, by continuity, a neighborhood of it. Section 1 excludes every $x>R$. This proves the claimed ray with a finite boundary strictly below $R$.
+
+For the optimal rule, shift the reward on $[q,Q]$ by $A(Q)$ and freeze it at $Q$ thereafter. This process is nonnegative, adapted, bounded and continuous. In particular its path supremum is integrable, and rewards converge along increasing sequences of stopping times. The first-contact result of Davis and Karatzas [1, Section 33.6, conditions (16)--(19) and the statement preceding (22)] applies. The shift cancels in all comparisons. The state representation of the envelope follows from independent Gaussian transitions by finite-grid backward induction and upward rounding of bounded rules, using bounded convergence. The value is jointly continuous by the coupled-start argument in OA.5. Equality first obtained on a countable dense set therefore identifies the right-continuous envelope at all times. Any optimizer must have zero expected nonnegative contact gap, so the first contact is the earliest optimizer.
+
+\newpage
+\section{Expected learning from the terminal tail}
+Let $m=\hat\theta_0-R>0$, $Q>0$, $V(u)=s_0-s_u$, and suppose entry occurs. Set $\tau=q_D^*$ and
+\[
+ p_\tau=\E[\ind_{\{X_Q\le R\}}\mid\F_\tau].
+\]
+On $\{\tau<Q\}$ the first-contact rule implies $X_\tau<R$. The conditional terminal law gives
+\[
+ p_\tau=\Phi\left(\frac{R-X_\tau}{\sqrt{V(Q)-V(\tau)}}\right)\ge\tfrac12
+ \qquad\text{on }\{\tau<Q\}.
+\]
+This identity can be obtained without a general strong Markov theorem. At deterministic $u<Q$ the same formula is the conditional probability by the Gaussian transition. Round $\tau$ upwards to the nearest point of nested finite grids containing $Q$. For any event in $\F_\tau$ the conditional-expectation identity holds at each rounded time by summing over its grid values. Use the terminal indicator at $Q$. On every path with $\tau<Q$ the rounded times are eventually below $Q$. Continuity of $X$ and the clock, followed by bounded convergence, proves the formula. On $\{\tau=Q\}$ the conditional probability is the terminal indicator, so no division by zero is used.
+
+Pathwise $0\le Q-\tau\le2Qp_\tau$. Taking expectations and using the tower property gives
+\[
+ 0\le Q-\E\tau\le 2Q\Phi\!\left(-\frac{m}{\sqrt{V(Q)}}\right),\qquad
+ \E\tau\ge Q\!\left[2\Phi\!\left(\frac{m}{\sqrt{V(Q)}}\right)-1\right]=q_A .
+\]
+Thus the same quantitative bound used for Corollary 5 and Theorem 5(ii) follows without a path-minimum distribution. For Corollary 6, the same reasoning gives $\PP(\tau<Q)\le 2\PP(X_Q\le R)$ by taking expectations of $\ind_{\{\tau<Q\}}\le 2p_\tau$.
+
+If $q_S^*>0$, non-entry at ties and the availability of deterministic rules imply dynamic entry. Strict concavity on positive quantities, $v'(q_S^*)=0$ and $v'(q_A)\le0$ give $q_S^*\le q_A\le\E\tau$. If $q_S^*=0$, the comparison follows directly from nonnegativity. The bound by $q_A$ does not apply to a policy that never enters.
+
+\paragraph{Scope.}
+The unchanged manuscript also uses the generator to describe its obstacle problem. The arguments here establish the baseline stopping and comparison claims independently of that differential characterization. They do not address the upper boundary under a cap or certify the simulations. This is an analytical note. Its Lean counterparts and their explicit remaining hypotheses are listed in the claim register.
+
+\small
+[1] M. H. A. Davis and I. Karatzas (1994). \href{https://www.math.columbia.edu/~ik/DavisKaratzas.pdf}{A Deterministic Approach to Optimal Stopping}. In F. P. Kelly (ed.), \emph{Probability, Statistics and Optimisation}, Wiley, Chapter 33, Section 33.6, pp. 463--465.
+\end{document}
