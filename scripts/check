@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if (( $# > 1 )); then
+  echo "Usage: scripts/check [--fetch-cache]" >&2
+  exit 2
+fi
+
+case "${1:-}" in
+  --fetch-cache)
+    lake exe cache get
+    ;;
+  "") ;;
+  *) echo "Usage: scripts/check [--fetch-cache]" >&2; exit 2 ;;
+esac
+
+lake build
+lake env lean Audit.lean
+LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}" lake env leanchecker --verbose IA
