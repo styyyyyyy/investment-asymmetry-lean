@@ -1,6 +1,6 @@
 # Claim register
 
-The [v2.2 run log](Lean-check-v2.2.txt) records a successful build, axiom audit and replay of IA and its ten modules. This register lists the Lean declarations that support each result and the steps that still require written arguments. The [index](checks/theorems.csv) gives the file and line for each declaration.
+The [run log](Lean-check.txt) records a successful build, axiom audit and replay of IA and its ten modules. This register lists the Lean declarations that support each result and the steps that still require written arguments. The [index](checks/theorems.csv) gives the file and line for each declaration.
 
 ## Main manuscript
 

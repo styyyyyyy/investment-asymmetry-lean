@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Optional extension after scripts/check. The v2.2 Colab record covers the original script.
+# Optional extension after scripts/check. The Colab record covers the original script.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"

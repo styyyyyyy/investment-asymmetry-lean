@@ -1,6 +1,6 @@
 # Investment-Induced Asymmetry in Dynamic Information Acquisition
 
-This supplement contains Lean 4 proofs of selected steps in the paper. We use **v2.2** to identify this supplement. The package version in the original Lake configuration is a separate identifier.
+This supplement contains Lean 4 proofs of selected steps in the paper.
 
 ## What Lean checks
 
@@ -21,10 +21,10 @@ python3 checks/project_identity.py
 bash scripts/check --fetch-cache
 ```
 
-For later builds, run `bash scripts/check`. For a browser environment, use the [Colab notebook](colab/JEDC_Lean_Colab_v2_2.ipynb) with a Linux CPU runtime. The notebook embeds the same 16 project inputs. Compiled caches are regenerated locally.
+For later builds, run `bash scripts/check`. For a browser environment, use the [Colab notebook](colab/Investment_Asymmetry_Lean.ipynb) with a Linux CPU runtime. The notebook embeds the same 16 project inputs. Compiled caches are regenerated locally.
 
 ## Recorded verification
 
-The [original run log](Lean-check-v2.2.txt) reports a successful build, an [axiom audit](Audit.lean) of 120 namespace entries, and a successful leanchecker replay. The log lists [IA](IA.lean) and all ten imported modules. The audit allows only `propext`, `Classical.choice` and `Quot.sound`. The count of audited entries differs from the number of explicit theorem declarations.
+The [run log](Lean-check.txt) reports a successful build, an [axiom audit](Audit.lean) of 120 namespace entries, and a successful leanchecker replay. Only the project heading has been renamed in the recorded log. The log lists [IA](IA.lean) and all ten imported modules. The audit allows only `propext`, `Classical.choice` and `Quot.sound`. The count of audited entries differs from the number of explicit theorem declarations.
 
 The identity script compares the project inputs with both Colab files and the fingerprint recorded in the log. An optional script, `bash scripts/replay-modules`, requests a separate replay invocation for each module after a successful build.
