@@ -1,5 +1,5 @@
 name = "information-acquisition"
-version = "0.15.0"
+version = "1.0.0"
 defaultTargets = ["IA"]
 
 [leanOptions]

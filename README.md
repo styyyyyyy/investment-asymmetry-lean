@@ -1,30 +1,34 @@
 # Investment-Induced Asymmetry in Dynamic Information Acquisition
 
-This supplement contains Lean 4 proofs of selected steps in the paper.
+Lean 4 proofs of the numbered results in the paper and its Online Appendix.
 
-## What Lean checks
+The proofs start from the signal model: a normal payoff θ and the signal Z_q = θq + B_q with Brownian noise. They cover the filter, the static policy, the post-entry stopping problem, the comparison of the two policies and the appendix extensions. The [claim register](CLAIMS.md) links each result to its Lean statement, lists what is assumed and names the parts of the paper that are outside the formal proofs.
 
-The [claim register](CLAIMS.md) connects the paper to 87 theorem declarations in ten Lean modules. It lists the assumptions for each result and the steps that rely on the written proofs. The [theorem index](checks/theorems.csv) gives exact source locations.
+There are 39 modules and 510 theorems. None uses `sorry` or a project axiom.
 
-- **Proposition 4.** The code derives properties of the lower stopping region under explicit assumptions on regularity, continuation and moments.
-- **Theorem 5(ii).** The comparison uses assumptions about entry, derivatives and probability bounds.
-- **Continuous time.** The paper supplies the stochastic arguments needed to apply the Lean statements. These include the construction of the continuous-time Snell envelope and the link between the stopping rule and the model. The [supplementary note](supplement/StoppingProofs.pdf) gives an alternative argument for several steps.
+## Where to start
 
-The formal checks cover the stated Lean propositions. They do not cover every step in the paper or the numerical simulations.
+- [IA/Main.lean](IA/Main.lean) and [IA/Paper.lean](IA/Paper.lean) state the results in the notation of the paper.
+- [IA/Filtering.lean](IA/Filtering.lean) defines the signal model and proves Lemma 1.
+- [IA/Threshold.lean](IA/Threshold.lean) and [IA/LowerRegion.lean](IA/LowerRegion.lean) prove the two halves of Proposition 4.
+- [IA/Optimal.lean](IA/Optimal.lean) proves that the first quantity at which h = g is optimal.
+
+## Method for the stopping results
+
+The value is first computed on finite grids by dynamic programming. Explicit comparison functions give the stopping and continuation regions. Rounding a stopping time up to a grid and letting the mesh shrink carries each bound to continuous time. The argument does not use Itô's formula or the reflection principle.
 
 ## Reproduce the checks
 
-Install Git, Python 3 and Lean via [elan](https://github.com/leanprover/elan). Use the project root as your working directory. The first build downloads Mathlib and its dependencies. The project pins Lean 4.29.0 and the Mathlib revision recorded in [lakefile.toml](lakefile.toml).
+Install Git and [elan](https://github.com/leanprover/elan). From the project root run
 
 ```bash
-python3 checks/project_identity.py
 bash scripts/check --fetch-cache
 ```
 
-For later builds, run `bash scripts/check`. For a browser environment, use the [Colab notebook](colab/Investment_Asymmetry_Lean.ipynb) with a Linux CPU runtime. The notebook embeds the same 16 project inputs. Compiled caches are regenerated locally.
+For later runs use `bash scripts/check`. The script does three things.
 
-## Recorded verification
+1. `lake build` compiles every module and treats warnings as errors.
+2. [Audit.lean](Audit.lean) checks that every theorem in the project depends only on `propext`, `Classical.choice` and `Quot.sound`.
+3. `leanchecker` replays all modules through the Lean kernel.
 
-The [run log](Lean-check.txt) reports a successful build, an [axiom audit](Audit.lean) of 120 namespace entries, and a successful leanchecker replay. Only the project heading has been renamed in the recorded log. The log lists [IA](IA.lean) and all ten imported modules. The audit allows only `propext`, `Classical.choice` and `Quot.sound`. The count of audited entries differs from the number of explicit theorem declarations.
-
-The identity script compares the project inputs with both Colab files and the fingerprint recorded in the log. An optional script, `bash scripts/replay-modules`, requests a separate replay invocation for each module after a successful build.
+A successful run ends with status 0. The [run log](Lean-check.txt) records the last one. [SHA256SUMS](SHA256SUMS) lists the checked files, and `sha256sum -c SHA256SUMS` verifies them. The project pins Lean 4.29.0 and the Mathlib revision in [lakefile.toml](lakefile.toml).

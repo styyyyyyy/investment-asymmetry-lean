@@ -1,4 +1,14 @@
-import Mathlib
+import Mathlib.Tactic
+import Mathlib.Analysis.Convex.Deriv
+import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
+import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+import Mathlib.Probability.CentralLimitTheorem
+import Mathlib.Probability.ConditionalExpectation
+import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+import Mathlib.Probability.Distributions.Gaussian.Real
+import Mathlib.Probability.Independence.Conditional
+import Mathlib.Probability.Martingale.OptionalStopping
 
 /-! Gaussian updating, the conditional investment objective and the two caps. -/
 noncomputable section

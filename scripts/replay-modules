@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Optional extension after scripts/check. The Colab record covers the original script.
+# Optional extension after scripts/check. It requests one replay per module.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
@@ -11,5 +11,5 @@ while read -r keyword module rest; do
     count=$((count+1))
   fi
 done < IA.lean
-[[ "$count" -eq 10 ]]
+[[ "$count" -eq 39 ]]
 printf 'Completed replay for %d IA modules.\n' "$count"
