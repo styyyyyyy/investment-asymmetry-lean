@@ -74,7 +74,7 @@ theorem fee_iff : p.F < p.Finf ↔ p.b < entryValue p.s₀ p.a := by
   unfold b
   exact (mul_lt_mul_iff_right₀ hg).symm
 
-/-- Exercise utility g(x,q) after entry, equation (7). -/
+/-- Exercise utility g(x,q) after entry, equation (6). -/
 def g (x q : ℝ) : ℝ :=
   -Real.exp (-(p.γ*p.R*(p.κ-p.F-p.c*q)))*ell (variance p.s₀ q) (x-p.R)
 

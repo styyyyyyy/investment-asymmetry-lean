@@ -63,15 +63,15 @@ A stopping rule is a nonnegative stopping time of the observation filtration (`I
 
 ## Notes for the paper
 
-- **Corollary 3 needs κ ≥ 0.** The printed statement does not say so, although its proof uses it. For κ < 0 the claim can fail. [AtZero](IA/AtZero.lean) `negative_wealth_example` has θ̂₀ = R, s₀ = 1, q = 3, R = 2, κ = −1, F = 0 and c = log(10/9)/6. The value is positive and increasing in γ at γ = 1.
+- **Corollary 3 assumes κ ≥ 0.** The condition is needed. For κ < 0 the claim can fail. [AtZero](IA/AtZero.lean) `negative_wealth_example` has θ̂₀ = R, s₀ = 1, q = 3, R = 2, κ = −1, F = 0 and c = log(10/9)/6. The value is positive and increasing in γ at γ = 1.
 - **Lemma 5, unfavorable prior.** For θ̂₀ < R the proof gives c_CH ≤ s₀/(4γR), which is stronger than the printed bound s₀/(2γR).
 - **Theorem 2(iii) and Theorem OA.1(iii)** hold for every prior mean, with q* the least optimum. The printed restriction to favorable priors is not needed.
 
 ## Outside the formal proofs
 
-- The dynamic problem starts from the reduced payoff g in equation (7). Its equality with the optimal conditional utility is proved at each deterministic quantity, not separately at random stopping quantities.
+- The dynamic problem starts from the reduced payoff g in equation (6). Its equality with the optimal conditional utility is proved at each deterministic quantity, not separately at random stopping quantities.
 - Under the quadratic cost and the investment cap, the statements compare bounded stopping rules.
-- The variational inequality (8) and the generator formulas are not used and are not formalized as a differential system.
+- The variational inequality (7) and the generator formulas are not used and are not formalized as a differential system.
 - The functional limit for the whole signal path after Lemma OA.1, the clinical trial mapping, the calibration, tables, figures and simulations are not formalized. The three-period example in OA.1 is covered only by the inequalities in [Discrete](IA/Discrete.lean).
 - Mathlib at this revision has no construction of Brownian motion, so its existence is taken as known.
 
