@@ -4,7 +4,7 @@ Lean 4 proofs of the numbered results in the paper and its Online Appendix.
 
 The proofs start from the signal model: a normal payoff θ and the signal Z_q = θq + B_q with Brownian noise. They cover the filter, the static policy, the post-entry stopping problem, the comparison of the two policies and the appendix extensions. The [claim register](CLAIMS.md) links each result to its Lean statement, lists what is assumed and names the parts of the paper that are outside the formal proofs.
 
-There are 39 modules and 510 theorems. None uses `sorry` or a project axiom.
+There are 39 modules and 511 theorems. None uses `sorry` or a project axiom.
 
 ## Where to start
 

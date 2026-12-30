@@ -301,8 +301,9 @@ Paper,value_monotone,IA/Paper.lean,190
 Paper,theorem_three,IA/Paper.lean,228
 Paper,corollary_five,IA/Paper.lean,235
 Paper,theorem_five,IA/Paper.lean,250
-Paper,corollary_six,IA/Paper.lean,263
-Paper,LearningProcess.shift,IA/Paper.lean,281
+Paper,theorem_two_limit,IA/Paper.lean,264
+Paper,corollary_six,IA/Paper.lean,282
+Paper,LearningProcess.shift,IA/Paper.lean,300
 PriorMean,weight_deriv,IA/PriorMean.lean,8
 PriorMean,Hpart_mean_deriv,IA/PriorMean.lean,24
 PriorMean,meanSlope_negative,IA/PriorMean.lean,54

@@ -1,10 +1,10 @@
 Investment-Induced Asymmetry in Dynamic Information Acquisition | release 1.0.0 | Linux x86_64
-Date 2026-12-24 UTC
+Date 2026-12-30 UTC
 Lean (version 4.29.0, x86_64-unknown-linux-gnu, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)
 Mathlib 8a178386ffc0f5fef0b77738bb5449d50efeea95 (dependencies compiled from source)
 $ bash scripts/check
 Build completed successfully (3660 jobs).
-Axiom audit passed for 853 IA theorems and axiom declarations.
+Axiom audit passed for 854 IA theorems and axiom declarations.
 replaying IA
 replaying IA.Process
 replaying IA.CurvatureProof

@@ -27,7 +27,7 @@ A stopping rule is a nonnegative stopping time of the observation filtration (`I
 | Proposition 3 | [PriorMean](IA/PriorMean.lean) `value_falls_high`, `value_rises_low`, `value_vanishes_high`, `certainty_equivalent_limit` |
 | Theorem 1 | [Main](IA/Main.lean) `theorem_one` |
 | Corollary 4 | [StaticShape](IA/StaticShape.lean) `lumpiness` |
-| Theorem 2 | [PriorMean](IA/PriorMean.lean) `static_properties`, `static_high_prior`, `static_distance_bound`; [Main](IA/Main.lean) `theorem_two_monotone` |
+| Theorem 2 | [PriorMean](IA/PriorMean.lean) `static_properties`, `static_high_prior`, `static_distance_bound`; [Main](IA/Main.lean) `theorem_two_monotone`; [Paper](IA/Paper.lean) `theorem_two_limit` for part (iv) with F∞ |
 | Value h and first contact | [Paper](IA/Paper.lean) `h_is_supremum`; [Main](IA/Main.lean) `dynamic_optimum`; [Optimal](IA/Optimal.lean) `firstContact_optimal`, `firstContact_earliest`, `value_attained` |
 | Proposition 4 | [Paper](IA/Paper.lean) `proposition_four`; [Objective](IA/Objective.lean) `one_sided_iff` |
 | Corollary 5 | [Paper](IA/Paper.lean) `corollary_five` |
@@ -69,7 +69,7 @@ A stopping rule is a nonnegative stopping time of the observation filtration (`I
 
 ## Outside the formal proofs
 
-- The dynamic problem starts from the reduced payoff g in equation (6). Its equality with the optimal conditional utility is proved at each deterministic quantity, not separately at random stopping quantities.
+- The dynamic problem starts from the reduced payoff g in equation (6). Its equality with the optimal conditional utility is proved at each deterministic quantity, not separately at random stopping quantities. The paper gives that step before equation (6) by optional sampling.
 - Under the quadratic cost and the investment cap, the statements compare bounded stopping rules.
 - The variational inequality (7) and the generator formulas are not used and are not formalized as a differential system.
 - The functional limit for the whole signal path after Lemma OA.1, the clinical trial mapping, the calibration, tables, figures and simulations are not formalized. The three-period example in OA.1 is covered only by the inequalities in [Discrete](IA/Discrete.lean).

@@ -259,6 +259,25 @@ theorem theorem_five (P : ProcessFamily p.s₀) {q : ℝ → ℝ}
   refine ⟨h.1,h.2,fun hc m hm hsign => ?_⟩
   exact dynamic_exceeds_static (P.learn m) p.s_pos p.a_pos (p.active_iff.mp hc) hm p.E_pos hsign (hq m)
 
+/-- Theorem 2(iv). The static quantity tends to the information limit if F < F∞ and to zero
+if F ≥ F∞. It is zero at every prior mean if c ≥ s₀/(2γR). -/
+theorem theorem_two_limit (P : ProcessFamily p.s₀) {q : ℝ → ℝ}
+    (hq : ∀ m, chosen p.s₀ m p.a p.b (q m)) :
+    (p.c < p.s₀/(2*p.γ*p.R) → p.F < p.Finf → Tendsto q atTop (𝓝 p.qbar)) ∧
+    (p.c < p.s₀/(2*p.γ*p.R) → p.Finf ≤ p.F → Tendsto q atTop (𝓝 0)) ∧
+    (p.s₀/(2*p.γ*p.R) ≤ p.c → ∀ m, q m = 0) := by
+  have hgap := (p.theorem_five P hq).1
+  have hdyn := p.corollary_five P
+  have hsplit : q = fun m => P.meanQuantity p.a p.b m-(P.meanQuantity p.a p.b m-q m) := by
+    funext m; ring
+  refine ⟨fun hc hF => ?_,fun hc hF => ?_,fun hc m => ?_⟩
+  · rw [hsplit]
+    simpa using (hdyn.2.1 hc hF).sub hgap
+  · rw [hsplit]
+    simpa using (hdyn.2.2.1 hc hF).sub hgap
+  · refine zero_dynamic_zero_static (P.learn m) p.s_pos p.a_pos p.b_nonneg ?_ (hq m)
+    simp [hdyn.2.2.2 hc m]
+
 /-- Corollary 6. -/
 theorem corollary_six (P : ProcessFamily p.s₀) {q : ℝ → ℝ}
     (hq : ∀ m, chosen p.s₀ m p.a p.b (q m)) :
